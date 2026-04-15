@@ -1,0 +1,271 @@
+-- CR7 HACK - POWER EDITION (MASS CUFF + ULTRA STRENGTH) - Semi-Encrypted
+-- Arabic text is kept plain, everything else is obfuscated
+
+local function _c(t) return string.char(table.unpack(t)) end
+
+local _S = {
+    game:GetService(_c({80,108,97,121,101,114,115})),
+    game:GetService(_c({67,111,114,101,71,117,105})),
+    game:GetService(_c({85,115,101,114,73,110,112,117,116,83,101,114,118,105,99,101})),
+}
+local _P = _S[1].LocalPlayer
+
+local _parent = _P:WaitForChild(_c({80,108,97,121,101,114,71,117,105}))
+pcall(function() if _S[2] then _parent = _S[2] end end)
+
+local _old = _parent:FindFirstChild(_c({67,82,55,95,70,105,110,97,108,95,85,73}))
+if _old then _old:Destroy() end
+
+local _gui = Instance.new(_c({83,99,114,101,101,110,71,117,105}))
+_gui.Name = _c({67,82,55,95,70,105,110,97,108,95,85,73})
+_gui.ResetOnSpawn = false
+_gui.Parent = _parent
+
+local _frame = Instance.new(_c({70,114,97,109,101}))
+_frame.Name = _c({77,97,105,110,70,114,97,109,101})
+_frame.Size = UDim2.fromOffset(500, 320)
+_frame.Position = UDim2.fromScale(0.5, 0.4)
+_frame.AnchorPoint = Vector2.new(0.5, 0.5)
+_frame.BackgroundColor3 = Color3.fromRGB(12,12,12)
+_frame.BorderSizePixel = 0
+_frame.Parent = _gui
+
+Instance.new(_c({85,73,67,111,114,110,101,114}), _frame).CornerRadius = UDim.new(0,10)
+local _stroke = Instance.new(_c({85,73,83,116,114,111,107,101}), _frame)
+_stroke.Color = Color3.fromRGB(40,40,40)
+_stroke.Thickness = 2
+
+local _header = Instance.new(_c({70,114,97,109,101}))
+_header.Size = UDim2.new(1,0,0,80)
+_header.BackgroundColor3 = Color3.fromRGB(18,18,18)
+_header.BorderSizePixel = 0
+_header.Parent = _frame
+Instance.new(_c({85,73,67,111,114,110,101,114}), _header).CornerRadius = UDim.new(0,10)
+
+local _icon = Instance.new(_c({73,109,97,103,101,76,97,98,101,108}))
+_icon.Size = UDim2.fromOffset(60,60)
+_icon.Position = UDim2.fromOffset(15,10)
+_icon.BackgroundTransparency = 1
+_icon.Image = _c({114,98,120,97,115,115,101,116,105,100,58,47,47,49,53,57,48,52,55,49,53,56,54,49})
+_icon.Parent = _header
+
+local _title = Instance.new(_c({84,101,120,116,76,97,98,101,108}))
+_title.Size = UDim2.new(1,-150,0.6,0)
+_title.Position = UDim2.fromOffset(85,5)
+_title.BackgroundTransparency = 1
+_title.Text = "CR7 DASHBOARD"
+_title.TextColor3 = Color3.fromRGB(255,255,255)
+_title.Font = Enum.Font.GothamBold
+_title.TextSize = 22
+_title.TextXAlignment = Enum.TextXAlignment.Left
+_title.Parent = _header
+
+local _dev = Instance.new(_c({84,101,120,116,76,97,98,101,108}))
+_dev.Size = UDim2.new(1,-150,0.4,0)
+_dev.Position = UDim2.fromOffset(85,40)
+_dev.BackgroundTransparency = 1
+_dev.Text = "Developer: 3lah.1"
+_dev.TextColor3 = Color3.fromRGB(200,200,200)
+_dev.Font = Enum.Font.GothamSemibold
+_dev.TextSize = 14
+_dev.TextXAlignment = Enum.TextXAlignment.Left
+_dev.Parent = _header
+
+local _close = Instance.new(_c({84,101,120,116,66,117,116,116,111,110}))
+_close.Size = UDim2.fromOffset(35,35)
+_close.Position = UDim2.new(1,-10,0,10)
+_close.AnchorPoint = Vector2.new(1,0)
+_close.BackgroundColor3 = Color3.fromRGB(150,0,0)
+_close.Text = "X"
+_close.TextColor3 = Color3.fromRGB(255,255,255)
+_close.Font = Enum.Font.GothamBold
+_close.TextSize = 16
+_close.Parent = _frame
+Instance.new(_c({85,73,67,111,114,110,101,114}), _close).CornerRadius = UDim.new(0,6)
+_close.MouseButton1Click:Connect(function() _gui:Destroy() end)
+
+local _sidebar = Instance.new(_c({70,114,97,109,101}))
+_sidebar.Size = UDim2.new(0,100,1,-80)
+_sidebar.Position = UDim2.fromOffset(0,80)
+_sidebar.BackgroundTransparency = 1
+_sidebar.Parent = _frame
+local _sbl = Instance.new(_c({85,73,76,105,115,116,76,97,121,111,117,116}), _sidebar)
+_sbl.Padding = UDim.new(0,5)
+_sbl.HorizontalAlignment = Enum.HorizontalAlignment.Center
+Instance.new(_c({85,73,80,97,100,100,105,110,103}), _sidebar).PaddingTop = UDim.new(0,10)
+
+local _content = Instance.new(_c({70,114,97,109,101}))
+_content.Size = UDim2.new(1,-120,1,-100)
+_content.Position = UDim2.fromOffset(110,90)
+_content.BackgroundTransparency = 1
+_content.Parent = _frame
+
+local _pages = {}
+local function _createPage(name, show)
+    local p = Instance.new(_c({70,114,97,109,101}))
+    p.Size = UDim2.fromScale(1,1)
+    p.BackgroundTransparency = 1
+    p.Visible = show
+    p.Parent = _content
+    Instance.new(_c({85,73,76,105,115,116,76,97,121,111,117,116}), p).Padding = UDim.new(0,10)
+    _pages[name] = p
+    return p
+end
+
+local _mainPage = _createPage(_c({77,97,105,110}), true)
+local _infoPage = _createPage(_c({73,110,102,111}), false)
+
+local function _createTab(name, isMain)
+    local btn = Instance.new(_c({84,101,120,116,66,117,116,116,111,110}))
+    btn.Size = UDim2.new(0.8,0,0,35)
+    btn.BackgroundColor3 = isMain and Color3.fromRGB(40,130,255) or Color3.fromRGB(25,25,25)
+    btn.Text = name
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.Font = Enum.Font.GothamSemibold
+    btn.TextSize = 12
+    btn.Parent = _sidebar
+    Instance.new(_c({85,73,67,111,114,110,101,114}), btn).CornerRadius = UDim.new(0,6)
+    btn.MouseButton1Click:Connect(function()
+        for k, v in pairs(_pages) do v.Visible = (k == name) end
+        for _, b in pairs(_sidebar:GetChildren()) do
+            if b:IsA(_c({84,101,120,116,66,117,116,116,111,110})) then b.BackgroundColor3 = Color3.fromRGB(25,25,25) end
+        end
+        btn.BackgroundColor3 = Color3.fromRGB(40,130,255)
+    end)
+end
+
+_createTab(_c({77,97,105,110}), true)
+_createTab(_c({73,110,102,111}), false)
+
+-- ========== MASS CUFF (Arabic text plain) ==========
+local function _massCuff()
+    local _cfg = {
+        CuffCommand = _c({67,117,102,102}),
+        ThreadsPerPlayer = 20,
+        BurstPerThread = 40,
+        Rounds = 3,
+        TargetParts = {
+            _c({72,117,109,97,110,111,105,100,82,111,111,116,80,97,114,116}),
+            _c({72,101,97,100}),
+            _c({85,112,112,101,114,84,111,114,115,111}),
+            _c({76,111,119,101,114,84,111,114,115,111}),
+            _c({84,111,114,115,111}),
+            _c({72,97,110,100,108,101})
+        }
+    }
+    local _char = _P.Character or _P.CharacterAdded:Wait()
+    local _folder = _char:FindFirstChild(_c({102,114,101,101,99,117,102,102}))
+    if not _folder then
+        local _alt = {_c({217,131,217,132,216,168,216,180,216,169,32,216,167,217,132,217,134,216,172,217,136,217,133}), _c({217,131,217,132,216,168,216,180,217,135,32,216,176,217,135,216,168,217,138,217,135})}
+        for _, n in ipairs(_alt) do
+            local f = _char:FindFirstChild(n)
+            if f then _folder = f break end
+        end
+    end
+    if not _folder then return end
+    local _remote = _folder:FindFirstChild(_c({82,101,109,111,116,101,69,118,101,110,116}))
+    if not _remote or not _remote:IsA(_c({82,101,109,111,116,101,69,118,101,110,116})) then return end
+
+    local function _getParts(ch)
+        local parts = {}
+        for _, pn in ipairs(_cfg.TargetParts) do
+            local part = ch:FindFirstChild(pn)
+            if part and part:IsA(_c({66,97,115,101,80,97,114,116})) then table.insert(parts, part) end
+        end
+        if #parts == 0 then
+            for _, obj in ipairs(ch:GetDescendants()) do
+                if obj:IsA(_c({66,97,115,101,80,97,114,116})) then
+                    table.insert(parts, obj)
+                    if #parts >= 3 then break end
+                end
+            end
+        end
+        return parts
+    end
+
+    local function _cuffOne(tgt)
+        local tch = tgt.Character
+        if not tch then return end
+        local pts = _getParts(tch)
+        if #pts == 0 then return end
+        for _ = 1, _cfg.ThreadsPerPlayer do
+            task.defer(function()
+                for _ = 1, _cfg.BurstPerThread do
+                    for _, pt in ipairs(pts) do
+                        pcall(_remote.FireServer, _remote, _cfg.CuffCommand, pt)
+                    end
+                end
+            end)
+        end
+    end
+
+    local _targets = {}
+    for _, pl in ipairs(_S[1]:GetPlayers()) do
+        if pl ~= _P then table.insert(_targets, pl) end
+    end
+    if #_targets == 0 then
+        _S[2]:SetCore(_c({83,101,110,100,78,111,116,105,102,105,99,97,116,105,111,110}), {Title="SIUUU", Text="لا يوجد لاعبين آخرين!"})
+        return
+    end
+    for _ = 1, _cfg.Rounds do
+        for _, t in ipairs(_targets) do
+            task.spawn(_cuffOne, t)
+        end
+        task.wait(0.2)
+    end
+    task.wait(0.8)
+    for _, t in ipairs(_targets) do task.spawn(_cuffOne, t) end
+    _S[2]:SetCore(_c({83,101,110,100,78,111,116,105,102,105,99,97,116,105,111,110}), {Title="SIUUU", Text="تم تكبيل جميع اللاعبين!", Duration=5})
+end
+
+local _btn = Instance.new(_c({84,101,120,116,66,117,116,116,111,110}))
+_btn.Size = UDim2.new(1,0,0,60)
+_btn.BackgroundColor3 = Color3.fromRGB(20,20,20)
+_btn.Text = " سحب الكل (SIUUU)"
+_btn.TextColor3 = Color3.fromRGB(255,215,0)
+_btn.Font = Enum.Font.GothamBold
+_btn.TextSize = 18
+_btn.Parent = _mainPage
+Instance.new(_c({85,73,67,111,114,110,101,114}), _btn).CornerRadius = UDim.new(0,8)
+Instance.new(_c({85,73,83,116,114,111,107,101}), _btn).Color = Color3.fromRGB(60,60,60)
+_btn.MouseButton1Click:Connect(_massCuff)
+
+-- Info page (Arabic plain)
+local function _addInfo(t, v)
+    local l = Instance.new(_c({84,101,120,116,76,97,98,101,108}))
+    l.Size = UDim2.new(1,0,0,30)
+    l.Text = t .. ": " .. v
+    l.TextColor3 = Color3.fromRGB(200,200,200)
+    l.BackgroundTransparency = 1
+    l.Font = Enum.Font.Gotham
+    l.TextSize = 14
+    l.TextXAlignment = Enum.TextXAlignment.Left
+    l.Parent = _infoPage
+end
+_addInfo("الحالة", "قوة خارقة")
+_addInfo("الإصدار", "CR7 النهائي")
+_addInfo("المطور", "3lah.1")
+_addInfo("الخيوط/لاعب", "20")
+_addInfo("الدفعات/خيط", "40")
+_addInfo("الجولات", "3")
+
+-- Dragging
+local _drag, _dragStart, _frameStart = false
+_frame.InputBegan:Connect(function(inp)
+    if inp.UserInputType == Enum.UserInputType.MouseButton1 then
+        _drag = true
+        _dragStart = inp.Position
+        _frameStart = _frame.Position
+        inp.Changed:Connect(function()
+            if inp.UserInputState == Enum.UserInputState.End then _drag = false end
+        end)
+    end
+end)
+_S[3].InputChanged:Connect(function(inp)
+    if _drag and inp.UserInputType == Enum.UserInputType.MouseMovement then
+        local delta = inp.Position - _dragStart
+        _frame.Position = UDim2.new(_frameStart.X.Scale, _frameStart.X.Offset + delta.X, _frameStart.Y.Scale, _frameStart.Y.Offset + delta.Y)
+    end
+end)
+
+print("CR7 ULTRA STRENGTH UI LOADED! SIUUU")
